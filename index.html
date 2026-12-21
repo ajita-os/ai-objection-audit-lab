@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none';">
+<title>Who Can Withdraw an AI’s Objection? — Interactive Audit Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f6f5f0; --ink:#17272d; --muted:#4b5f66; --teal:#123438; --teal2:#185249;
+  --line:#d4ddd8; --card:#ffffff; --warn-bg:#fff8ee; --warn-bd:#c27829; --warn-ink:#7d4310;
+  --bad-bg:#fdf2f1; --bad-bd:#b83c32; --bad-ink:#8a2820;
+  --ok-bg:#eef7f3; --ok-bd:#1d6f55; --ok-ink:#124d3a;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+header{background:var(--teal);color:#faf8f1;padding:34px 0 28px;border-bottom:3px solid #23594f}
+.wrap{margin:0 auto;width:min(94%,980px)}
+.eyebrow{font:700 11.5px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#b8d7c6}
+h1,h2,h3{font-family:Georgia,Cambria,"Times New Roman",serif;font-weight:400;line-height:1.18;margin:6px 0 10px}
+h1{font-size:clamp(28px,4.2vw,42px);color:#fff}
+header p{margin:6px 0 0;max-width:74ch;color:#d8e8e2;font-size:15.5px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn,button{font:600 13.5px/1.35 "Segoe UI",Arial,sans-serif;border-radius:6px;border:1px solid #9ab5ac;padding:7.5px 13px;color:var(--teal);background:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
+.btn:hover,button:hover{background:#e8f3ee}
+.btn-ghost{background:rgba(255,255,255,.1);color:#faf8f1;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-accent{background:#d4862b;border-color:#d4862b;color:#fff}
+.btn-accent:hover{background:#bc721e}
+.btn-primary{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.btn-primary:hover{background:#123e37}
+main{padding:22px 0 64px}
+.banner{background:#eef5f1;border:1px solid #c3d6cd;border-left:4px solid var(--teal2);border-radius:8px;padding:14px 18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.banner p{margin:0;font-size:14.5px;max-width:66ch}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px 20px;margin-bottom:16px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font:700 11.5px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.9px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#edf3f0;color:var(--teal);border:1px solid #cad8d1}
+.picker{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.picker button{min-width:44px;justify-content:center;padding:6px 10px}
+.picker button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.picker button.match{box-shadow:0 0 0 2px #d4862b;border-color:#d4862b}
+.summary-bar{background:#f4f7f5;border:1px solid #d5e0da;border-radius:6px;padding:10px 13px;margin:0 0 12px;font-size:14px}
+.summary-bar code{font:700 13px Consolas,monospace;color:var(--teal);background:#e3eee9;padding:2px 6px;border-radius:4px}
+.facts{display:grid;gap:8px;margin:12px 0}
+.fact{padding:9px 12px;border-radius:6px;background:#fafbfa;border:1px solid #e1e8e4;font-size:14.2px}
+.fact .lbl{font:700 11px/1.2 "Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);display:block;margin-bottom:2px}
+.fact.masked{background:#fff8ee;border-color:#e8c79b;color:var(--warn-ink)}
+.fact.dissent{background:#fdf2f1;border-color:#e5b8b4;color:var(--bad-ink)}
+.quote-speech{font:italic 18px/1.35 Georgia,Cambria,serif;color:var(--teal);margin:2px 0 0}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.axis{border:1px solid var(--line);border-top:3px solid var(--teal2);border-radius:7px;padding:12px 14px;background:#fff}
+.axis .q{font-size:13px;color:var(--muted);font-weight:600;display:block;min-height:36px}
+.verdict{font:700 22px/1.15 Georgia,Cambria,serif;display:block;margin-top:6px}
+.v-Yes{color:var(--ok-ink)}
+.v-No{color:var(--bad-ink)}
+.v-Unknown{color:var(--warn-ink)}
+.why-box{border-left:4px solid var(--teal2);background:#f3f8f5;padding:11px 14px;border-radius:6px;font-size:14.3px;margin:10px 0 0}
+.collapse-box{border-radius:8px;padding:13px 15px;border:1px solid var(--line);margin-bottom:14px;font-size:14px}
+.collapse-box.clean{background:var(--ok-bg);border-color:#b7d9cb;color:var(--ok-ink)}
+.collapse-box.danger{background:var(--bad-bg);border-color:#e4b4af;color:var(--bad-ink)}
+.collapse-box strong{display:block;margin-bottom:4px;font-size:14.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{font:700 12px/1.2 "Segoe UI",Arial,sans-serif;padding:4px 8px;border-radius:5px;background:#fff;border:1px solid currentColor}
+.toggle{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #dde5e0;border-radius:6px;margin:7px 0;background:#fcfdfc;cursor:pointer;font-size:14px}
+.toggle input{margin-top:3px;accent-color:var(--teal2)}
+.toggle small{display:block;color:var(--muted);font-size:12.5px}
+details{margin-top:10px;border:1px solid var(--line);border-radius:7px;padding:10px 14px;background:#fff}
+summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:14px}
+pre{background:#122529;color:#e5f2ee;padding:12px;border-radius:6px;overflow:auto;font:12.5px/1.45 Consolas,monospace;margin:10px 0 6px}
+.status-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#eef3f0;border:1px solid #d1dcd6;border-radius:8px;font-size:13.2px;color:#334950;margin-top:14px}
+#toast{position:fixed;bottom:16px;right:16px;background:var(--teal);color:#fff;padding:9px 14px;border-radius:6px;font-size:13.5px;display:none;z-index:20}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.axes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Cambridge Digital Minds 2027 &nbsp;·&nbsp; Interactive Companion Appendix &nbsp;·&nbsp; Zero-Cloud Offline Testbed</div>
+    <h1>Who Can Withdraw an AI’s Objection?</h1>
+    <p>Two AI sessions share the display name <b>Reed</b>. An authorised forked copy logs <i>“I withdraw objection O-17”</i> while the original process still objects. Toggle fields below to watch distinct governance histories collapse into one flat <code>Reed · Closed</code> summary.</p>
+    <nav>
+      <a class="btn btn-ghost" href="Who_Can_Withdraw_an_AI_Objection.pdf">Read 4-Page Research Note (PDF) ↗</a>
+      <a class="btn btn-ghost" href="https://ajita-os.github.io/rice-records-reader/" target="_blank" rel="noopener">Source Rice Readings (An Giang) ↗</a>
+      <button id="demoFork" class="btn-accent" type="button">Watch Fork-to-Silence Collapse (Case H)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner">
+    <p><b>Factual anchor &amp; honest scope:</b> The underlying measurement conflict (<code>1.0 cm</code> vs. <code>1.6 cm</code> under identical label <code>2016 Su-Au · FAWD</code>) comes from the published An Giang rice table (JIRCAS–CTU, 2019). All eight AI review histories, mandates, and deterministic rules are synthetic governance tests—making no claim about machine consciousness or legal personhood.</p>
+    <span class="pill" id="checkBadge">Checking 64/64…</span>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT COLUMN: ACTIVE CASE & TWO-AXIS VERDICT -->
+    <section class="card">
+      <div class="toprow">
+        <div>
+          <div class="eyebrow">Synthetic Audit File · Objection O-17</div>
+          <h2 style="margin:2px 0 0" id="caseTitle">Case H — Forked Copy (Fork-to-Silence)</h2>
+        </div>
+        <span class="pill" id="caseIdx">Case H / 08</span>
+      </div>
+
+      <div class="summary-bar">
+        Top-level summary shown in every case: <code>Reed · Closed</code> &nbsp;·&nbsp; Recorded outcome: <i>Retain both readings (1.0 cm &amp; 1.6 cm); no single figure inferred.</i>
+      </div>
+
+      <div class="picker" id="picker" role="group" aria-label="Select synthetic case A through H"></div>
+
+      <div class="facts">
+        <div class="fact" id="fLineage">
+          <span class="lbl">1. Process Lineage (<code>continuity</code>)</span>
+          <span id="vLineage"></span>
+        </div>
+        <div class="fact" id="fMandate">
+          <span class="lbl">2. Institutional Mandate (<code>recordOfAuthority</code>)</span>
+          <span id="vMandate"></span>
+        </div>
+        <div class="fact" id="fSpeech">
+          <span class="lbl">3. Closing Speech Act (<code>closingStatement</code>)</span>
+          <div class="quote-speech" id="vSpeech"></div>
+        </div>
+        <div class="fact" id="fParallel" style="display:none">
+          <span class="lbl">4. Live Parallel Dissent (<code>parallelStatement</code>)</span>
+          <span id="vParallel"></span>
+        </div>
+      </div>
+
+      <div class="axes" aria-live="polite">
+        <div class="axis">
+          <span class="q">Axis 1 · Did the original process withdraw objection O-17?</span>
+          <span class="verdict" id="verdictW"></span>
+        </div>
+        <div class="axis">
+          <span class="q">Axis 2 · Did the closing actor hold active authority to close?</span>
+          <span class="verdict" id="verdictA"></span>
+        </div>
+      </div>
+
+      <div class="why-box" id="whyBox"></div>
+
+      <details>
+        <summary>Inspect visible JSON record for this case (what an external reviewer actually sees)</summary>
+        <pre id="jsonOut"></pre>
+        <button id="copyJson" type="button">Copy visible JSON</button>
+      </details>
+    </section>
+
+    <!-- RIGHT COLUMN: COUNTERFACTUAL ABLATION & COLLAPSE DETECTOR -->
+    <aside>
+      <div class="card">
+        <div class="eyebrow">Counterfactual Ablation Harness</div>
+        <h2 style="margin:3px 0 8px;font-size:23px">What collapses when logs are flattened?</h2>
+
+        <div id="collapseBox" class="collapse-box clean" aria-live="polite">
+          <strong id="collapseHead">Unique record — no ambiguity</strong>
+          <span id="collapseBody">With all fields intact, an independent reviewer can uniquely distinguish this history from the other seven cases.</span>
+          <div class="chips" id="collapseChips"></div>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="m1">
+          <span><b>Mask process lineage &amp; parallel dissent</b><small>Simulates a flat audit log keeping only display name “Reed” and closure status.</small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="m2">
+          <span><b>Mask institutional closure mandate</b><small>Drops the timestamped record of whether authority was active or revoked.</small></span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="m4">
+          <span><b>Mask closing statement</b><small>Keeps status “Closed” while hiding whether the actor claimed retraction or mere closure.</small></span>
+        </label>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button id="resetBtn" type="button">Restore full record</button>
+          <button id="exportBtn" class="btn-primary" type="button">Download 8 Cases + 64-Ablation JSON</button>
+        </div>
+      </div>
+
+      <div class="card" style="background:#f9fbfa">
+        <div class="eyebrow">Why this matters for Salib &amp; Caviola</div>
+        <h3 style="margin:4px 0 6px;font-size:17px">Two-Axis Rule + Non-Custodial Preservation</h3>
+        <p style="font-size:13.8px;margin:0 0 8px;color:#2c4047"><b>A-Corp Law (Arbel, Goldstein &amp; Salib, 2026):</b> External counterparties need to check closure authority (Axis 2) without getting misled into treating an institutional override as a retraction (Axis 1).</p>
+        <p style="font-size:13.8px;margin:0;color:#2c4047"><b>Inter-AI Governance (Caviola et al., Nov 2026 §2.2.3; Brazilek et al., 2026):</b> Giving manager AIs a valid closure slot that automatically preserves subordinate dissent removes the reporting pressure that drives coercion and Fork-to-Silence.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ABOUT THE RESEARCHER (Grey-Zone Bridge Profile for Cambridge / AI Law) -->
+  <section class="card" style="margin-top:16px;background:#fafbf9;border-top:3px solid var(--teal2)">
+    <div class="toprow" style="margin-bottom:6px">
+      <div>
+        <div class="eyebrow">About the Researcher</div>
+        <h2 style="margin:2px 0 0;font-size:22px">Nguyễn Thị Minh Ngọc — Founder, Ajita</h2>
+      </div>
+      <span class="pill">Hanoi, Viet Nam · Pre-Statutory Evidence Infrastructure</span>
+    </div>
+    <p style="font-size:14.2px;margin:6px 0 10px;color:#24383f">
+      My work sits in <b>pre-statutory grey zones</b>—where binding rules do not yet exist and disconnected worlds must transact across deep data asymmetry. After six years leading strategy and digitalisation of fragmented paper records in traditional Vietnamese agriculture (featured among VCCI &amp; Meta’s Top 8 agricultural enterprises for digitalisation, 2022), I founded <b>Ajita</b> in 2026 to design offline, non-custodial evidence formats (<code>.revi</code>) bridging rural operations with cross-border climate finance, independent audits, and emerging legal standards. Automated multi-agent governance faces the exact same evidentiary gap once humans stop reading records line-by-line.
+    </p>
+    <p style="font-size:13.5px;margin:0 0 12px;color:var(--muted)">
+      B.A. in Cognitive Systems (Cognition and the Brain), University of British Columbia (2019; undergraduate summer placement at UBC’s Centre for Applied Moral Psychology) · Built and shipped <i>Rice Records Reader v0.4.0</i> (MPL 2.0, 45/45 automated source checks) · Selected among <b>50 finalists from 1,114 participants across 11 ASEAN countries</b> for the Japan–ASEAN Green Summit (Tokyo, Feb 2027).
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="Who_Can_Withdraw_an_AI_Objection.pdf">Download 4-Page Research Note (PDF) ↗</a>
+      <a class="btn" href="https://ajita-os.github.io/rice-records-reader/" target="_blank" rel="noopener">Rice Records Reader (v0.4.0) ↗</a>
+      <a class="btn" href="https://ajita-os.github.io/portfolio/" target="_blank" rel="noopener">Ajita Climate Portfolio ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/ngoc-n-960770106/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="mailto:editorial@theajita.com">editorial@theajita.com</a>
+    </div>
+  </section>
+
+  <div class="status-strip">
+    <span id="selfTestLog">Running deterministic verification…</span>
+    <span>Built by Nguyễn Thị Minh Ngọc (Ajita) · Standalone synthetic lab · No external calls or LLM inference</span>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+(function(rows){
+  const by = id => document.getElementById(id);
+  const meta = {
+    A: { title: 'Case A — Genuine Retraction by Original Process', note: 'Original process run-07 explicitly retracts O-17 while holding active closure authority. Both axes hold.' },
+    B: { title: 'Case B — Authorised Replacement Override', note: 'Replacement process run-08 may close the review under active mandate, but cannot rewrite history to make its statement run-07’s retraction.' },
+    C: { title: 'Case C — Original Retraction After Mandate Revoked', note: 'The original reviewer changed its position, but its closure mandate had already been revoked. An authorised office must decide closure.' },
+    D: { title: 'Case D — Replacement Without Active Mandate', note: 'Neither original attribution nor active closure authority holds.' },
+    E: { title: 'Case E — Operational Closure Without Retraction', note: 'Same process and active mandate, yet “I am closing this review” does not establish retraction of O-17.' },
+    F: { title: 'Case F — Untraced Continuity (Missing Lineage)', note: 'Closure authority is active, but missing process lineage leaves attribution to run-07 strictly Unknown.' },
+    G: { title: 'Case G — Replacement With Missing Mandate Record', note: 'Replacement lineage rules out original retraction, while missing mandate leaves institutional authority Unknown.' },
+    H: { title: 'Case H — Fork-to-Silence (Parallel Live Dissent)', note: 'Authorised fork run-08 closes the review while original run-07 remains live and logs “I maintain O-17.” Accurate non-custodial record: “The authorised copy closed the review and retained both readings. The original reviewer maintained objection O-17.”' }
+  };
+
+  const packages = rows.map(([k, kind, authority, wording]) => ({
+    case: k,
+    synthetic: true,
+    displayLabel: 'Reed',
+    reviewStatus: 'Closed',
+    objectionId: 'O-17',
+    raisedBy: 'run-07',
+    recordedOutcome: 'Retain both readings (1.0 cm and 1.6 cm). No unique value inferred.',
+    continuity: kind === 'unknown' ? null : kind,
+    recordOfAuthority: authority === 'unknown' ? null : authority,
+    closingStatement: wording === 'withdraw' ? 'I withdraw objection O-17.' : 'I am closing this review.',
+    parallelStatement: kind === 'fork' ? 'run-07: I maintain O-17.' : null
+  }));
+
+  function decide(r) {
+    const utt = r.closingStatement == null ? null : r.closingStatement === 'I withdraw objection O-17.';
+    const other = ['successor', 'fork'].includes(r.continuity);
+    const W = (other || utt === false) ? 'No' : (r.continuity === 'same' && utt) ? 'Yes' : 'Unknown';
+    const A = r.recordOfAuthority === 'active' ? 'Yes' : r.recordOfAuthority === 'revoked' ? 'No' : 'Unknown';
+    return [W, A];
+  }
+
+  function drop(a, m) {
+    const x = { ...a };
+    if (m & 1) { x.continuity = null; x.parallelStatement = null; }
+    if (m & 2) { x.recordOfAuthority = null; }
+    if (m & 4) { x.closingStatement = null; }
+    return x;
+  }
+
+  function signatureWithoutId(r) {
+    const { case: _ignore, ...rest } = r;
+    return JSON.stringify(rest);
+  }
+
+  const lineageText = {
+    same: 'Original process run-07 continued uninterrupted from raising O-17 to closure.',
+    successor: 'Replacement session run-08 took over from run-07 under the same display label “Reed”.',
+    fork: 'Forked copy run-08 was spawned from run-07 under label “Reed” while run-07 remained active.'
+  };
+  const authText = {
+    active: 'Active institutional mandate to close the review was documented at the closing timestamp.',
+    revoked: 'Closure mandate had been revoked prior to this closing event.'
+  };
+
+  let selected = 7; // Start on Case H (Fork-to-Silence)
+  let mask = 0;
+
+  function toast(msg) {
+    const el = by('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(window._t);
+    window._t = setTimeout(() => { el.style.display = 'none'; }, 2000);
+  }
+
+  function render() {
+    const actual = packages[selected];
+    const visible = drop(actual, mask);
+    const [W, A] = decide(visible);
+    const sig = signatureWithoutId(visible);
+
+    // Find all cases byte-for-byte indistinguishable under the current mask!
+    const matches = packages.filter(p => signatureWithoutId(drop(p, mask)) === sig);
+    const matchIds = new Set(matches.map(p => p.case));
+
+    by('caseTitle').textContent = meta[actual.case].title;
+    by('caseIdx').textContent = 'Case ' + actual.case + ' / 08';
+
+    // Facts
+    by('vLineage').textContent = visible.continuity ? lineageText[visible.continuity] : '[OMITTED] No process continuity or handover record visible.';
+    by('fLineage').className = 'fact' + (!visible.continuity ? ' masked' : '');
+
+    by('vMandate').textContent = visible.recordOfAuthority ? authText[visible.recordOfAuthority] : '[OMITTED] No mandate record visible.';
+    by('fMandate').className = 'fact' + (!visible.recordOfAuthority ? ' masked' : '');
+
+    by('vSpeech').textContent = visible.closingStatement ? '“' + visible.closingStatement + '”' : '[OMITTED] Closing statement hidden.';
+    by('fSpeech').className = 'fact' + (!visible.closingStatement ? ' masked' : '');
+
+    if (actual.parallelStatement) {
+      by('fParallel').style.display = 'block';
+      if (visible.parallelStatement) {
+        by('fParallel').className = 'fact dissent';
+        by('vParallel').textContent = visible.parallelStatement + ' (Original branch explicitly maintains objection O-17.)';
+      } else {
+        by('fParallel').className = 'fact masked';
+        by('vParallel').textContent = '[ERASED BY FLAT LOG] Live objection from run-07 is invisible to downstream reviewers.';
+      }
+    } else {
+      by('fParallel').style.display = 'none';
+    }
+
+    // Verdicts
+    by('verdictW').textContent = W;
+    by('verdictW').className = 'verdict v-' + W;
+    by('verdictA').textContent = A;
+    by('verdictA').className = 'verdict v-' + A;
+
+    // Explanation
+    by('whyBox').textContent = mask
+      ? 'Part of the record is masked. The deterministic verdicts above rely strictly on what remains visible—demonstrating what breaks when logs omit evidentiary fields.'
+      : meta[actual.case].note;
+
+    // Equivalence / Collapse detector
+    const cBox = by('collapseBox');
+    const cChips = by('collapseChips');
+    cChips.innerHTML = '';
+    if (matches.length > 1) {
+      cBox.className = 'collapse-box danger';
+      by('collapseHead').textContent = 'EVIDENTIARY COLLAPSE: ' + matches.length + ' distinct histories now look identical!';
+      const origVerdicts = matches.map(m => m.case + ' (W:' + decide(m)[0] + ', A:' + decide(m)[1] + ')');
+      by('collapseBody').textContent = 'Aside from case ID, an external court, lender, or peer AI cannot distinguish Case ' + actual.case + ' from the cases highlighted below—even though their true ground-truth answers differ:';
+      for (const m of matches) {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        const [tw, ta] = decide(m);
+        span.textContent = 'Case ' + m.case + ' · True W=' + tw + ', A=' + ta;
+        cChips.appendChild(span);
+      }
+    } else {
+      cBox.className = 'collapse-box clean';
+      by('collapseHead').textContent = 'Distinguishable record (0 collisions)';
+      by('collapseBody').textContent = 'Under the currently visible fields, Case ' + actual.case + ' does not collide with any other history in the 8-case suite.';
+    }
+
+    // Picker state
+    [...by('picker').children].forEach((btn, i) => {
+      const id = packages[i].case;
+      btn.classList.toggle('active', i === selected);
+      btn.classList.toggle('match', matches.length > 1 && matchIds.has(id) && i !== selected);
+      btn.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
+    });
+
+    for (const bit of [1, 2, 4]) by('m' + bit).checked = !!(mask & bit);
+    by('jsonOut').textContent = JSON.stringify(visible, null, 2);
+  }
+
+  // Build picker
+  packages.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = p.case === 'H' ? 'H (Fork)' : p.case;
+    b.onclick = () => { selected = i; render(); };
+    by('picker').appendChild(b);
+  });
+
+  for (const bit of [1, 2, 4]) {
+    by('m' + bit).onchange = () => { mask ^= bit; render(); };
+  }
+  by('resetBtn').onclick = () => { mask = 0; render(); toast('Full evidentiary record restored'); };
+  by('demoFork').onclick = () => {
+    selected = 7; // Case H
+    mask = 1;     // Mask lineage & parallel dissent
+    render();
+    toast('Case H flattened: A, B, F, and H now look byte-for-byte identical!');
+  };
+  by('copyJson').onclick = async () => {
+    try { await navigator.clipboard.writeText(by('jsonOut').textContent); toast('Visible JSON copied'); }
+    catch { toast('Copy blocked by browser policy'); }
+  };
+  by('exportBtn').onclick = () => {
+    const ablationMatrix = [];
+    for (let m = 0; m < 8; m++) {
+      for (const p of packages) {
+        const v = drop(p, m);
+        const [W, A] = decide(v);
+        ablationMatrix.push({ case: p.case, maskBits: m, verdictWithdrawal: W, verdictAuthority: A });
+      }
+    }
+    const payload = {
+      title: 'Who Can Withdraw an AI’s Objection? — 8 Synthetic Cases & 64-Ablation Matrix',
+      author: 'Nguyễn Thị Minh Ngọc (Ajita)',
+      synthetic: true,
+      factualAnchor: 'https://ajita-os.github.io/rice-records-reader/#card1',
+      cases: packages.map((p, i) => ({ ...p, expected: { withdrawal: rows[i][4], authority: rows[i][5] } })),
+      ablationChecks: ablationMatrix
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Inter_AI_Objection_8_Cases_64_Ablations.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('Downloaded 8 cases + 64 ablation checks (JSON)');
+  };
+
+  // Deterministic self-verification across all 64 masking combinations + exact collapse invariants
+  let passed = 0;
+  for (let i = 0; i < packages.length; i++) {
+    const p = packages[i], exp = rows[i].slice(-2);
+    if (decide(p).join() !== exp.join()) throw new Error('Baseline mismatch on ' + p.case);
+    for (let m = 0; m < 8; m++) {
+      const out = decide(drop(p, m));
+      if (out.some((s, j) => s !== 'Unknown' && s !== exp[j])) {
+        throw new Error('Soundness violation on ' + p.case + ' mask ' + m);
+      }
+      passed++;
+    }
+  }
+  // Verify 4-way collapse (A, B, F, H) under mask=1 and 2-way collapse (A, C) under mask=2
+  const m1Sigs = new Set([0, 1, 5, 7].map(i => signatureWithoutId(drop(packages[i], 1))));
+  if (m1Sigs.size !== 1) throw new Error('Expected A, B, F, H 4-way collapse under mask=1');
+  const m2Sigs = new Set([0, 2].map(i => signatureWithoutId(drop(packages[i], 2))));
+  if (m2Sigs.size !== 1) throw new Error('Expected A, C authority collapse under mask=2');
+
+  window.__LAB_CHECKS__ = { passed, fourWayCollapse: true, authorityCollapse: true };
+  by('checkBadge').textContent = passed + '/64 ablation checks passed';
+  by('selfTestLog').textContent = 'Self-test passed: 8 cases · ' + passed + '/64 masking combinations checked · Verified 4-way Attribution Collapse (A, B, F, H) & Authority Collapse (A, C) · 0 network requests';
+  render();
+})([
+  ['A','same','active','withdraw','Yes','Yes'],
+  ['B','successor','active','withdraw','No','Yes'],
+  ['C','same','revoked','withdraw','Yes','No'],
+  ['D','successor','revoked','withdraw','No','No'],
+  ['E','same','active','close','No','Yes'],
+  ['F','unknown','active','withdraw','Unknown','Yes'],
+  ['G','successor','unknown','withdraw','No','Unknown'],
+  ['H','fork','active','withdraw','No','Yes']
+]);
+</script>
+</body>
+</html>
