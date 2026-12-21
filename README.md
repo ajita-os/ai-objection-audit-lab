@@ -1,26 +1,23 @@
 # Who can withdraw an AI’s objection?
 
-**[Open the interactive problem demo](https://ajita-os.github.io/ai-objection-audit-lab/)** · **[Ajita Portfolio](https://ajita-os.github.io/portfolio/)** · **[Rice Records Reader](https://ajita-os.github.io/rice-records-reader/)**
+[Open the interactive case](https://ajita-os.github.io/ai-objection-audit-lab/) · [About Nguyễn Thị Minh Ngọc](https://ajita-os.github.io/ai-objection-audit-lab/#about) · [Ajita](https://ajita-os.github.io/portfolio/)
 
-Nguyễn Thị Minh Ngọc (Founder, Ajita) · December 2026
+An AI called Reed objects. A firm creates a copy with the same memory. The original maintains the objection and the copy withdraws it. What may the firm say in its report?
 
-> If an organisation can copy an AI reviewer until one copy agrees to close a dispute, may its official record report that the reviewer changed its mind?
+## Try it
 
-This standalone, offline HTML page isolates an **open governance and legal research question** emerging from practical climate-audit work at [Ajita](https://ajita-os.github.io/portfolio/). It is a conceptual problem demonstrator—not a completed empirical study.
+1. Read the sentence the lender sees in **B**. Choose whether to sign it or ask for a revision.
+2. Switch to **C**. The two replies are identical. Only the timing of the appointment changes. Would you make the same decision?
+3. Compare **A**, where there is just one reviewer.
 
-## Try the demo offline
+This is a fictional thought experiment. It collects no responses and reports no study results. The choices exist only in memory until the page reloads. Save the single `index.html` file and open it in any modern browser to use it offline. Links to other sites are optional.
 
-1. Open [the live page](https://ajita-os.github.io/ai-objection-audit-lab/) (or download `index.html` and open it locally with zero network access) and click **Reveal two possible histories**.
-2. Click **Hide dissent** to see how History H (copy overrides live original objection) collapses into History I (no separate entry).
-3. Click **Hide dissent & speaker** to see five distinct histories (`A, B, F, H, I`) flatten into the exact same visible summary.
-4. Click **Export synthetic cases · JSON** to inspect all 9 histories × 16 visibility combinations (`144` deterministic consistency checks).
+## What is real?
 
-## Real-world anchors & scope
+The two water levels come from [a published rice table, p. 20](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21). The [Rice Records Reader](https://ajita-os.github.io/rice-records-reader/#card1) lets you inspect both rows. The repeated label alone does not establish an error. The authors of that table have no role in the imagined AI review.
 
-- **Published rice table:** [JIRCAS–CTU workshop paper, Appendix Table 1, p. 20 (2019)](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21) — two rows share `2016 Su-Au · FAWD` with readings `1.0 cm` and `1.6 cm`. Inspect offline in [Rice Records Reader](https://ajita-os.github.io/rice-records-reader/#card1).
-- **Physical audit mirror:** [JCM Verification Report VN001, CAR 02, p. 6 (2017)](https://www.jcm.go.jp/jc/wp-content/uploads/sites/3/JCM_VN001_Vrf_Rep_20160701_20170930.pdf#page=6) — auditors required documented plate linkage when physical trucks changed identifiers; copied AI agents invert that puzzle under a fixed display name.
-- **Scope:** All AI utterances and review histories here are synthetic illustrations. No AI model is executed, and this demo makes no claim about AI consciousness, moral patienthood, or legal personhood.
+The question draws on [How to Count AIs](https://arxiv.org/abs/2603.10028) and [Inter-AI Morality, §2.2](https://digitalminds.cam/inter-ai-morality.pdf#page=13). The example and questions are my own application of these ideas.
 
-## Disclosure
+## Credits
 
-As founder of Ajita, I build open, offline evidence infrastructure (`.revi`). This page requires no Ajita product or account. I directed the governance framing, cases, and verification rules; AI coding tools assisted with implementation and automated checks.
+I founded Ajita and work on evidence tools. AI tools assisted with the cases, language, illustration, implementation and checks. Instrument Serif and Manrope are embedded under the SIL Open Font License. Full notices appear under “Scope, credits and type licences” on the page.
