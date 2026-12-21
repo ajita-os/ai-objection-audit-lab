@@ -1,20 +1,37 @@
-# Who Can Withdraw an AI’s Objection? — Interactive Audit Lab
+# Who can withdraw an AI’s objection?
 
-Companion offline testbed and four-page research note examining evidentiary standards for **A-corp authority**, **Fork-to-Silence risks**, and **inter-AI dissent preservation** once humans stop inspecting regulatory and audit logs line-by-line.
+[Open the interactive case study](https://ajita-os.github.io/ai-objection-audit-lab/) · [Read the four-page working note](https://ajita-os.github.io/ai-objection-audit-lab/Who_Can_Withdraw_an_AI_Objection.pdf)
 
-- **Live Interactive Lab:** https://ajita-os.github.io/ai-objection-audit-lab/
-- **4-Page Research Note (PDF):** [Who_Can_Withdraw_an_AI_Objection.pdf](https://ajita-os.github.io/ai-objection-audit-lab/Who_Can_Withdraw_an_AI_Objection.pdf)
-- **Factual Data Anchor:** Duplicate-label water-level readings (`1.0 cm` vs. `1.6 cm`) from the published An Giang rice table in [Rice Records Reader (v0.4.0)](https://ajita-os.github.io/rice-records-reader/#card1) and vehicle-identifier audit finding [JCM VN001, CAR 02, p. 6](https://www.jcm.go.jp/jc/wp-content/uploads/sites/3/JCM_VN001_Vrf_Rep_20160701_20170930.pdf#page=6).
+Nguyễn Thị Minh Ngọc · December 2026 · Second edition
 
-## What This Lab Tests
-- **Eight synthetic audit histories (Cases A–H)** sharing an identical top-level summary (`Reed · Closed`).
-- **Two-Axis Evidentiary Rule:** Separates *Axis 1 (Attributable Retraction by the original execution process)* from *Axis 2 (Institutional Closure Authority)*.
-- **64-Combination Deterministic Counterfactual Ablation:** Runs zero-cloud in the browser (strict CSP, zero LLM inference) to demonstrate:
-  1. **Four-way Attribution Collapse:** Masking process lineage and parallel dissent makes Cases **A, B, F, and H** byte-for-byte indistinguishable.
-  2. **Authority Collapse:** Masking mandate records collapses **Cases A and C** despite opposite legal validity of closure.
-  3. **Soundness Invariant:** Missing evidence strictly degrades to `Unknown` and never flips `Yes` to `No`.
+An AI reviewer and a copy share a name. The copy is authorised to close a file while the original still objects. What can the institution tell someone relying on its summary?
 
-## Scope & License
-All eight AI-review histories and deterministic rules are synthetic governance tests; no claim is made regarding machine consciousness, moral patienthood, or legal personhood.
+## Try it
 
-Author: **Nguyễn Thị Minh Ngọc** (Founder, [Ajita](https://ajita-os.github.io/portfolio/)) · December 2026 · Code & synthetic test cases released under MIT License.
+1. Open the page and choose **Reveal two possible histories**. The same short transcript fits two different events.
+2. In the evidence lab, choose **Hide dissent**. H and I look identical. Restore all fields to see what was lost.
+3. Choose **Hide dissent and speaker**. Cases A, B, F, H and I now have the same visible record. Only the full record in A establishes a withdrawal by the original at closure.
+4. Download the JSON to inspect the records, answers and comparisons. Saving index.html is enough to run the exercise offline. Keep the PDF beside it to read the paper offline. External source links require internet access.
+
+## What changed
+
+The [first edition](https://github.com/ajita-os/ai-objection-audit-lab/blob/dc160e055d277df784d4973e04fecb65dbaf1b03/index.html) checked eight histories in eight views. Setting the case builder’s parallelStatement to null in a test copy left all 64 checks green. The tests asked about authority and withdrawal, so the disappearance of the original’s separate message went undetected.
+
+This edition adds a matched case I, a separate check for the objection and independent controls for four fields. The nine histories are synthetic. There are 16 ways to show or hide four fields, including showing everything. The page checks all 144 views locally. The count describes coverage of these examples. It says nothing about how often AI systems behave this way.
+
+## Reproduce the check
+
+The script in index.html contains the data, the rule, expected answers and the interface. In a disposable copy, replace the final value 'maintain' of case H with null. Opening that copy should display a failed check for H at mask 0. Removing content from the underlying example is different from deliberately hiding a field in the viewer, where uncertainty is an expected answer.
+
+- A and B differ only in who spoke.
+- A and C differ only in permission.
+- A and E differ only in what was said.
+- H and I differ only in documented dissent.
+
+Bit values 1, 2, 4 and 8 hide the closing speaker, permission, closing words and separate objection respectively. Case letters are excluded from comparisons. A visible null means no entry in the record. That leaves the underlying fact unresolved.
+
+## Scope and sources
+
+The two water levels come from [Appendix Table 1 of a JIRCAS–CTU workshop paper](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21). The events, messages and participants in the exercise are fictional. “Original” means the session that raised the objection. A session label is an assumption of this exercise. The lab cannot establish identity over time, consciousness, coercion or legal validity. No model is called. The proposed study with AI managers has yet to be run.
+
+I founded Ajita and have a commercial interest in evidence tools. The exercise requires no Ajita software or account. AI tools provided substantial assistance with research, case design, writing, implementation and testing.
