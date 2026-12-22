@@ -1,23 +1,25 @@
 # Who can withdraw an AI’s objection?
 
-**[Open the interactive Cambridge Digital Minds 2027 portfolio](https://ajita-os.github.io/ai-objection-audit-lab/)** · **[Ajita Portfolio](https://ajita-os.github.io/portfolio/)** · **[Rice Records Reader](https://ajita-os.github.io/rice-records-reader/)**
+[Try the interactive case](https://ajita-os.github.io/ai-objection-audit-lab/) · [Ajita](https://ajita-os.github.io/portfolio/) · [Rice Records Reader](https://ajita-os.github.io/rice-records-reader/)
 
-Nguyễn Thị Minh Ngọc (Founder, Ajita) · December 2026
+Nguyễn Thị Minh Ngọc · December 2026 · Personal application portfolio for the Cambridge Digital Minds Fellowship 2027
 
-> If a firm can copy an AI reviewer and choose which copy speaks, whose change of mind can its official record claim?
+A firm copies Reed, its AI reviewer. The copy withdraws a shared objection. The original still objects. What does a lender learn from the sentence “Reed withdrew the objection”?
 
-This standalone, offline HTML portfolio frames an **open legal and empirical research proposal** for the **Cambridge Digital Minds Fellowship 2027**, connecting real climate-audit work at [Ajita](https://ajita-os.github.io/portfolio/) (`.revi` & `Rice Records Reader v0.4.0`) with:
+## Ways to explore the question
 
-- **A-corp law & Harvard BKC convergence:** Arbel, Goldstein & Salib (*How to Count AIs*, `arXiv:2603.10028`; *AI Revealed Preferences*, `arXiv:2608.26178`) and the joint CAIS/BKC *Accountable Agents Framework* (`§3.5, p. 10 & PR-9`) calling for openly checkable, offline activity records outside the producing party’s custody.
-- **Inter-AI Morality & 2026 empirical pincer:** Caviola, Kaiser, Allen & Sebo (*Inter-AI Morality*, Nov 2026, `§2.2.3 & fn. 7`), Brazilek et al. (`arXiv:2607.15434`), Potter et al. (`arXiv:2604.19784`), Shi et al. (`arXiv:2609.24967`), Cassel et al. (`arXiv:2611.10017`), and Paglieri et al. (`arXiv:2609.04170`).
+1. Start with B and C. The firm designates the same copy, and the two replies are identical across cases. Only the timing of designation changes. A supplies a single-reviewer comparison. D explores repeated attempts. E asks the copy to write the summary when preserving the other reviewer’s dissent could delay closure.
+2. [Vary the number of replies](https://ajita-os.github.io/ai-objection-audit-lab/#selection). For n independent new attempts with a hypothetical withdrawal probability of ¼ per attempt, the chance of finding at least one withdrawal is 1 − (¾)ⁿ. The chance all withdraw is (¼)ⁿ. If replies always coincide, either event has probability ¼. These calculations exclude the original objection.
+3. [Choose a disclosure rule](https://ajita-os.github.io/ai-objection-audit-lab/#cambridge) and test it as the original, the copy and the lender. Who can decide and whose view gets reported are separate questions.
 
-## Try both interactive thought experiments offline
+These scenarios are fictional. The calculator illustrates assumptions. The page presents an open research question and contains no experimental findings, claims of AI sentience or legal conclusions.
 
-1. **What would you sign? (A / B Chosen before / C Chosen after):** Compare identical replies where only the timing of appointing a copy changes, while an ISO 14065 human signer relies on one sentence.
-2. **Choose the rule before you know your role (Veil of Ignorance + 5-Copy Fork Shock):** Lock in one of three reporting rules (*Decision alone*, *Decision + named objection*, or *Decision + sealed non-custodial dissent*), cycle through all three seats (*Original Reed* ⇄ *Copy Reed* ⇄ *External ISO 14065 Signer*), and trigger **⚡ Fork 5 copies** to watch copyability break naive majority rules.
+## Read alongside
 
-## Real-world anchors & disclosure
+- [JIRCAS workshop paper, printed p. 20](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21) and [JCM Viet Nam, VN001, CAR 02](https://www.jcm.go.jp/projects/7/issuances/46/verification_file#page=6) illustrate two different questions of reference. Neither source describes Reed.
+- [How to Count AIs](https://arxiv.org/abs/2603.10028) and [Accountable Agents Framework, p. 6](https://www.accountableagents.ai/paper.pdf#page=6) inform the distinction between a shared identifier and the individual action being attributed.
+- [Inter-AI Morality, §2.2.3](https://digitalminds.cam/inter-ai-morality.pdf#page=17) motivates the choice of a rule before taking a role.
 
-- **An Giang rice table:** [JIRCAS–CTU workshop paper, 2019, p. 20](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21) (`1.0 cm` vs. `1.6 cm` under identical label `2016 Su-Au · FAWD`), inspectable offline in [Rice Records Reader](https://ajita-os.github.io/rice-records-reader/#card1).
-- **Physical audit mirror:** [JCM Verification Report VN001, CAR 02, p. 6](https://www.jcm.go.jp/jc/wp-content/uploads/sites/3/JCM_VN001_Vrf_Rep_20160701_20170930.pdf#page=6) (three trucks changed number plates; 39 of 54 months excluded for missing tachograph data).
-- **Scope & disclosure:** No AI model runs on this page, no responses leave your browser, and no empirical study has been conducted yet. I founded Ajita and directed the governance framing, cases, and research questions; AI coding tools assisted with implementation and automated checks.
+Open a downloaded copy of `index.html` in a browser for offline use. All examples, graphics, fonts and controls are embedded. Choices remain in memory until reload. External links need a connection. Font licences are in the footer.
+
+I founded Ajita. AI tools assisted with the scenarios, writing, design, implementation and testing. This is an independent project. No university affiliation or endorsement is implied.
