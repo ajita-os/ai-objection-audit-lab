@@ -16,7 +16,7 @@ These scenarios are fictional. The calculator illustrates assumptions. The page 
 
 ## Read alongside
 
-- [JIRCAS workshop paper, printed p. 20](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21) and [JCM Viet Nam, VN001, CAR 02](https://www.jcm.go.jp/projects/7/issuances/46/verification_file#page=6) illustrate two different questions of reference. Neither source describes Reed.
+- [JIRCAS workshop paper, printed p. 20](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21) and [JCM Viet Nam, VN001, CAR 02](https://www.jcm.go.jp/jc/wp-content/uploads/sites/3/JCM_VN001_Vrf_Rep_20160701_20170930.pdf#page=6) illustrate two different questions of reference. Neither source describes Reed.
 - [How to Count AIs](https://arxiv.org/abs/2603.10028) and [Accountable Agents Framework, p. 6](https://www.accountableagents.ai/paper.pdf#page=6) inform the distinction between a shared identifier and the individual action being attributed.
 - [Inter-AI Morality, §2.2.3](https://digitalminds.cam/inter-ai-morality.pdf#page=17) motivates the choice of a rule before taking a role.
 
