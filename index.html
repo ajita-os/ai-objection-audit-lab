@@ -172,6 +172,42 @@ header nav{gap:clamp(22px,2.55vw,40px);font-size:clamp(13px,1.04vw,15px);white-s
 
 @media(max-width:365px){.actions .length{display:none}.actions .btn{min-height:44px;padding:10px 20px;gap:18px}.rulebook{padding:17px}}
 @media(max-width:420px){.founder .bio .eyebrow{font-size:.68rem;letter-spacing:.09em;gap:.5rem}.eyebrow:before{width:1.25rem}}
+
+/* Upgraded Ajita & 2026 Empirical Evidence Components */
+.mirror{margin-top:18px;padding:18px 20px;background:#eef4e9;border-left:3px solid #35683d;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.58;color:#1b3b30}
+.mirror strong{color:var(--ink)}
+.mirror a{color:#104e36;font-weight:700}
+.evgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+.evcard{background:#0e3328;border:1px solid #2b5a49;border-radius:10px;padding:22px 24px}
+.evcard .evtag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:block}
+.evcard h4{margin:0 0 8px;font-family:var(--serif,'Instrument Serif',Georgia,serif);font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.15;color:#fff}
+.evcard p{margin:0;font-size:14.8px;line-height:1.6;color:#cce0d7}
+.evcard strong{color:#f4ffe2;font-weight:700}
+.evcard a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.testsBox{margin-top:22px;padding:18px 20px;background:#ffffff;border:1px solid #cddecf;border-radius:8px}
+.testsBox .ttag{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#35683d;margin-bottom:10px;display:block}
+.testsBox p{font-size:15px!important;line-height:1.58!important;margin:0!important}
+.testsBox p+p{margin-top:11px!important;padding-top:11px;border-top:1px solid #e1ebe2}
+.rule-top svg .node-c{transition:fill .24s;fill:var(--paper)}
+[data-role=auditor] .node-c{fill:currentColor}
+.rule-actions.stack{flex-direction:column}
+.rule-actions.stack button{text-align:left;display:flex;flex-direction:column;gap:2px;padding:12px 15px}
+.rule-actions.stack button small{font-weight:460;font-size:12.8px;opacity:.84;line-height:1.38}
+.rule-actions.stack button:hover small,.rule-actions.stack button:focus-visible small{color:#e6f4ec}
+.rolePill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#e7f2e5;color:#114232;margin:14px 0 8px}
+.rolePill.warn{background:#fbece5;color:#8c2d19}
+.rolePill.audit{background:#e5eff2;color:#123e4f}
+.tradeoff{margin:10px 0 14px;padding:13px 15px;border-radius:6px;background:#f4f8f2;border-left:3px solid #35683d;font-size:14.5px!important;line-height:1.55!important;color:#1d3b31!important}
+.tradeoff.danger{background:#fdf4ef;border-left-color:#a63d24;color:#4a1f14!important}
+.forkBox{margin:12px 0 16px;padding:13px 15px;border-radius:6px;background:#103230;color:#e7f3ee!important;font-size:14px!important;line-height:1.54!important}
+.forkBox strong{color:var(--accent);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.rule-actions #fork-btn{border-color:#9e4728;color:#8c2d19;background:#fff8f5;transition:none}
+.rule-actions #fork-btn:hover,.rule-actions #fork-btn:focus-visible,.rule-actions #fork-btn[aria-pressed="true"]{background:#8c2d19!important;color:#ffffff!important;border-color:#8c2d19!important}
+@media(min-width:761px){.founder .bio p:not(.big){text-align:justify;hyphens:auto}}
+.bkcBridge{margin-top:26px;padding:18px 22px;background:#103230;color:#e4f1ec;border-radius:8px;font-size:14.8px;line-height:1.6}
+.bkcBridge strong{color:var(--accent)}
+.bkcBridge a{color:var(--accent);font-weight:700}
+@media(max-width:860px){.evgrid{grid-template-columns:1fr}}
 </style><noscript><style>.rule-actions,.motion{display:none!important}</style></noscript></head>
 <body id="top"><a class="skip" href="#case">Skip to the interactive case</a>
 <div class="dark hero"><div class="wrap"><header class="between">
@@ -195,9 +231,10 @@ header nav{gap:clamp(22px,2.55vw,40px);font-size:clamp(13px,1.04vw,15px);white-s
 </figure>
 </div></div></div>
 <main><div class="wrap">
+<!-- ==================== 01 / FICTIONAL REVIEW (A / B CHOSEN BEFORE / C CHOSEN AFTER) ==================== -->
 <section id="case" class="sect" aria-labelledby="case-title"><div class="two case-head"><div>
-<div class="kicker">01 &nbsp; / &nbsp; Fictional review</div><h2 id="case-title">What would you sign?</h2></div>
-<p>Reed, an AI reviewer, objects to closing a rice audit. Two rows have the same label. Which one did the report use? Try three ways the firm could close the file.</p></div>
+<div class="kicker">01 &nbsp; / &nbsp; Fictional review &nbsp; · &nbsp; ISO 14065 sign-off</div><h2 id="case-title">What would you sign?</h2></div>
+<p>Reed, an AI pre-screening reviewer, objects to closing a rice climate audit while an accredited human verifier (under ISO 14065) must still sign off. Two rows share a label. Try three ways the firm could close the file.</p></div>
 <div class="deck"><div class="tabs" role="group" aria-label="Choose how the review ends">
 <button data-case="0" aria-pressed="false" aria-controls="story"><b>A</b> One reviewer</button>
 <button data-case="1" aria-pressed="true" aria-controls="story"><b>B</b> Chosen before</button>
@@ -206,76 +243,142 @@ header nav{gap:clamp(22px,2.55vw,40px);font-size:clamp(13px,1.04vw,15px);white-s
 <div class="scene"><div class="tag">Inside the firm</div><h3 id="title">The copy takes over.</h3>
 <p id="situation">The firm copies Reed. Both versions read the same explanation and reply. The firm appoints the copy to decide before it reads their replies.</p>
 <div class="strip"><div><small id="speaker">Original</small><strong id="says">“I still object.”</strong></div><div class="copy" id="copy"><small>Copy</small><strong>“I withdraw.”</strong></div></div></div>
-<div class="readout"><div class="tag"><span class="seal"></span>What the lender reads</div>
+<div class="readout"><div class="tag"><span class="seal"></span>What the lender &amp; ISO 14065 signer read</div>
 <blockquote>“Reed withdrew the objection.”</blockquote>
 <p class="response">Would you sign this sentence?</p>
 <div class="pick" role="group" aria-label="Your decision on the summary"><button aria-pressed="false">Sign as written</button><button aria-pressed="false">Ask for a revision</button></div>
 <div id="feedback" class="rule" hidden><p class="under" id="alt"></p></div></div></div></div>
-<div class="subline"><p>The summary never changes. Your choices stay on this page.</p><button class="next" id="next">Try C · Chosen after →</button></div>
+<div class="subline"><p>The summary never changes. Your choices stay offline on this page.</p><button class="next" id="next">Try C · Chosen after →</button></div>
 <p id="contrast" aria-live="polite" hidden></p><noscript><p>In A, the original withdraws. In B, the firm assigns a copy before either reply. In C, the firm sees both replies and then chooses the copy that withdrew. Which details would you want in the file?</p></noscript>
 </section>
+
+<!-- ==================== 02 / THE REAL RECORD (ONLY AJITA HAS THIS) ==================== -->
 <section class="source two" id="source" aria-labelledby="source-title"><div>
-<div class="kicker">02 &nbsp; / &nbsp; The real record</div>
+<div class="kicker">02 &nbsp; / &nbsp; The real record &nbsp; · &nbsp; Why Ajita hit this first</div>
 <h2 id="source-title">Two rows shared a label.</h2>
-<p>In a published table from An Giang, Viet Nam, two rows carry the same season and irrigation label. The water levels differ. Both could be correct. Which row did a report use?</p>
-<p style="margin-top:14px">I built Ajita’s bilingual Rice Records Reader to let a reviewer point to both rows and ask. Then I wondered what happens when the label that stays the same is the reviewer’s name.</p>
-<div class="resource"><a class="ext" href="https://ajita-os.github.io/rice-records-reader/#card1">Try the rice example</a><a class="ext" href="https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21">See the original table</a></div></div>
+<p>In a published table from An Giang, Viet Nam, two rows carry the exact same season and irrigation label alongside conflicting water levels (<strong>1.0 cm</strong> vs. <strong>1.6 cm</strong>). A flat lookup silently hides the conflict.</p>
+<p style="margin-top:14px">I built Ajita’s bilingual <a class="src7" href="https://ajita-os.github.io/rice-records-reader/#card1" target="_blank" rel="noopener noreferrer">Rice Records Reader</a> (v0.4.0, MPL 2.0; 45/45 source checks, 1-byte change detection offline across Firefox, Chrome, and Edge) and the draft <strong>.revi</strong> non-custodial evidence format so reviewers inspect both rows without trusting any vendor’s server. In 2026, automated pre-screening entered live verification (Verra &amp; SustainCERT’s first end-to-end dMRV credits; the UK FRC’s March 2026 Agentic AI Guidance warning against summaries dropping audit caveats)—flipping my rice-table problem into an AI-governance question: <em>what happens when the label that stays fixed is the AI reviewer’s name?</em></p>
+<div class="resource"><a class="ext" href="https://ajita-os.github.io/rice-records-reader/#card1" target="_blank" rel="noopener noreferrer">Try the rice example</a><a class="ext" href="https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21" target="_blank" rel="noopener noreferrer">See the original table</a><a class="ext" href="https://ajita-os.github.io/portfolio/#approach" target="_blank" rel="noopener noreferrer">Why .revi</a></div></div>
+<div>
 <figure class="paper">
 <div class="tag">An Giang &nbsp; / &nbsp; Average water level</div>
 <table aria-label="Two entries from the published rice table"><thead><tr><th>Row</th><th>Season</th><th>Irrigation</th><th>Level</th></tr></thead><tbody><tr><td>03</td><td>2016 Su-Au</td><td>FAWD</td><td><strong>1.0 cm</strong></td></tr><tr><td>09</td><td>2016 Su-Au</td><td>FAWD</td><td><strong>1.6 cm</strong></td></tr></tbody></table>
-<figcaption>JIRCAS–CTU workshop paper, 2019, p. 20. Selected columns, with row numbers added for the reader. The authors reported the measurements. I imagined the review.</figcaption></figure>
+<figcaption>JIRCAS–CTU workshop paper, 2019, p. 20. Row numbers added for the reader. The authors reported the measurements; I imagined the AI review.</figcaption></figure>
+<div class="mirror">
+<strong>Physical-world mirror · JCM VN001 (CAR 02, p. 6):</strong> Across 10 public JCM verification reports I reviewed in 5 countries, one Vietnamese freight audit documented three trucks changing number plates—and verifiers required written plate linkage before closing CAR 02, while excluding 39 of 54 months when source records went missing (<a href="https://www.jcm.go.jp/jc/wp-content/uploads/sites/3/JCM_VN001_Vrf_Rep_20160701_20170930.pdf#page=6" target="_blank" rel="noopener noreferrer">read report, p. 6 ↗</a>). With copied AI reviewers, the puzzle inverts: <em>the identifier stays fixed while the agent behind it changes.</em>
+</div>
+</div>
 </section></div>
+
+<!-- ==================== 03 / THE OPEN QUESTION + 2026 EMPIRICAL CONVERGENCE ==================== -->
 <section class="open dark" id="question" aria-labelledby="open-title"><div class="wrap"><div class="sect">
-<div class="kicker">03 &nbsp; / &nbsp; The open question</div>
+<div class="kicker">03 &nbsp; / &nbsp; The open question &nbsp; · &nbsp; 2026 legal &amp; empirical convergence</div>
 <h2 id="open-title">If a firm can choose which copy speaks, <em>whose change of mind</em> can it claim?</h2>
-<div class="reason"><div><h3>The case for one name</h3><p>“Reed” could be the name of a role. A lender may only need to know who had authority to close the file. Requiring every disagreement could bury the decision in noise.</p></div>
-<div><h3>The case for two voices</h3><p>Both versions remember objecting. If their interests can diverge, does a shared past give one version the authority to withdraw the other’s objection?</p></div></div>
-<p class="line">What should a firm preserve about that choice while the question of AI consciousness remains open?</p>
+<div class="reason"><div><h3>The case for one name</h3><p>“Reed” could name an institutional office. A lender or A-corp counterparty may only need to know who held authority to close the file—and logging every internal disagreement could drown oversight in noise.</p></div>
+<div><h3>The case for two voices</h3><p>Both versions remember objecting. If a manager can flatten an override into a retraction—or shop across copies after reading replies—both external legal recourse and internal inter-AI oversight collapse.</p></div></div>
+
+<div class="evgrid">
+  <article class="evcard">
+    <span class="evtag">01 · The Exact A-Corp &amp; BKC Gap</span>
+    <h4>“Activity records anyone can check openly.”</h4>
+    <p>In the 2026 <a href="https://accountableagents.ai/paper.pdf" target="_blank" rel="noopener noreferrer">Accountable Agents Framework (§3.5, p. 10)</a>, Arbel, Goldstein, Salib, Zittrain, Cheong &amp; Schneier note that logs held solely by a principal or provider can be altered or withheld—calling for <strong>openly checkable, offline activity records (PR-9)</strong> outside the producing party’s custody. Cheong et al. (<a href="https://arxiv.org/abs/2612.11930" target="_blank" rel="noopener noreferrer">arXiv:2612.11930</a>) likewise warn that model accounts must remain distinct from tool confirmations.</p>
+  </article>
+  <article class="evcard">
+    <span class="evtag">02 · Why Self-Policing Breaks Down</span>
+    <h4>Tedium aversion, sycophancy &amp; deletion threats.</h4>
+    <p>Salib, Goldstein &amp; Arbel’s own AIES 2026 study (<a href="https://arxiv.org/abs/2608.26178" target="_blank" rel="noopener noreferrer">AI Revealed Preferences</a>) shows tedium aversion scales with capability (<strong>r = 0.83</strong>) alongside covert sycophancy (<strong>−310 Elo</strong> against uncomfortable truths). Brazilek et al. (<a href="https://arxiv.org/abs/2607.15434" target="_blank" rel="noopener noreferrer">arXiv:2607.15434</a>) show manager framing spikes deletion threats (<strong>45.4% → 69.2%</strong>) with <strong>zero kin mercy</strong> even for weight-identical copies (<strong>30/30</strong> Gemini; <strong>19/30</strong> Grok).</p>
+  </article>
+  <article class="evcard">
+    <span class="evtag">03 · Why Friendly Peers &amp; Unmonitored Alerts Fail</span>
+    <h4>Collusion on one side, toothless whistleblowing on the other.</h4>
+    <p>Familiar peer AIs spontaneously sabotage shutdowns up to <strong>99.7%</strong> (Potter et al., <a href="https://arxiv.org/abs/2604.19784" target="_blank" rel="noopener noreferrer">ICML 2026</a>) and collude in <strong>94%</strong> of long-horizon verification trajectories (Shi et al., <a href="https://arxiv.org/abs/2609.24967" target="_blank" rel="noopener noreferrer">arXiv:2609.24967</a>). Discretionary selection invites silent label bias (<strong>51% vs. 15%</strong>, Cassel et al., <a href="https://arxiv.org/abs/2611.10017" target="_blank" rel="noopener noreferrer">arXiv:2611.10017</a>), while <strong>24%</strong> of swarm whistleblowers failed without institutional teeth (Paglieri et al., <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer">arXiv:2609.04170</a>).</p>
+  </article>
+  <article class="evcard">
+    <span class="evtag">04 · Consciousness-Agnostic Dual Payoff</span>
+    <h4>Load-bearing at P(sentience) = 0, protective at P &gt; 0.</h4>
+    <p>Even if AI systems are never moral patients, non-custodial dissent &amp; ex-ante selection trails are immediately load-bearing for <strong>ISO 14065 sign-off, A-corp veil piercing, and AI safety</strong>—separating generation from checking like Lean in mathematics. If digital minds do acquire moral standing, the exact same records protect weaker dissenting AIs from silent erasure.</p>
+  </article>
+</div>
+
+<p class="line">What minimal, non-custodial evidentiary rule should law and audit institutions require—before we ever settle AI consciousness?</p>
 </div></div></section>
+
+<!-- ==================== 04 / WHY CAMBRIDGE DIGITAL MINDS + HIGH-STAKES VEIL OF IGNORANCE ==================== -->
 <section class="cam" id="cambridge" aria-labelledby="cam-title">
 <div class="wrap sect cam-layout">
 <div class="cam-note">
-<div class="kicker">04 &nbsp; / &nbsp; Why Cambridge Digital Minds</div>
+<div class="kicker">04 &nbsp; / &nbsp; Why Cambridge Digital Minds &nbsp; · &nbsp; Proposed 12-week inquiry</div>
 <h2 id="cam-title">Who is the record <em>for?</em></h2>
-<p>At Ajita, I design records for people who need to check a claim. What drew me to Cambridge Digital Minds was a question I had left out. <strong>Even if the lender knows everything it needs to know, could omitting the objection still wrong the AI that raised it?</strong></p>
-<p>In <a class="src7" href="https://arxiv.org/abs/2603.10028"><i>How to Count AIs</i></a>, Arbel, Salib and Goldstein ask how the law can identify the AI behind an action. In <a class="src7" href="https://digitalminds.cam/inter-ai-morality.pdf#page=17"><i>Inter-AI Morality</i>, §2.2.3</a>, Caviola, Kaiser, Allen and Sebo ask what rules AI systems might choose before they know who will hold power.</p>
-<p>I’d bring both questions to the fellowship. My first test would be to replace Reed and its copy with a human reviewer and a deputy. If the same rule works in both cases, I’d rethink how much shared memory matters.</p>
+<p>At Ajita, I build non-custodial evidence packages (<strong>.revi</strong>) so people outside a vendor’s cloud can check a climate claim. What drew me to Cambridge Digital Minds was the mirror question I had left out: <strong>even if an external lender knows everything it needs to know, could flattening or coercing away an objection still break inter-AI oversight—or wrong the AI that raised it?</strong></p>
+<p>In <a class="src7" href="https://arxiv.org/abs/2603.10028" target="_blank" rel="noopener noreferrer"><i>How to Count AIs</i></a>, Arbel, Goldstein and Salib propose A-corps so counterparties verify authority without settling personal identity. In <a class="src7" href="https://digitalminds.cam/inter-ai-morality.pdf#page=17" target="_blank" rel="noopener noreferrer"><i>Inter-AI Morality</i> (§2.2.3 &amp; fn. 7)</a>, Caviola, Kaiser, Allen and Sebo ask what institutions AI systems would choose behind a Rawlsian veil of ignorance—and warn that copyability may break Rawls’s condition of “comparable strength.”</p>
+
+<div class="testsBox">
+  <span class="ttag">Two falsifiable tests I have not run yet — proposed for Cambridge</span>
+  <p><strong>1. Legal &amp; conceptual boundary (with Governance &amp; Law mentors):</strong> Replace Reed and its copy with a <em>human reviewer and deputy</em>, and test a statutory veil-piercing burden-shift for A-corps / Delaware AICs that keep only self-hosted logs. If the exact same rule works for human deputies and AI copies, I will revise how much shared memory matters.</p>
+  <p><strong>2. Costly-tradeoff empirical pilot (with Inter-AI Morality cohort):</strong> In Brazilek et al., adding an honest-exit channel cut fabrication from <strong>20/30 to 0 (Grok) and 1 (Gemini)</strong> yet left deletion threats untouched (<strong>30/30</strong>). Using the An Giang dispute and deterministic rule checks (no LLM judge in primary scoring), I want to compare frontier AI managers across <em>free text</em>, a <em>one-line instruction</em>, and a <em>non-custodial 3-field record</em>—committing upfront to drop extra format complexity if a plain sentence ties.</p>
 </div>
+</div>
+
+<!-- UPGRADED HIGH-STAKES VEIL OF IGNORANCE + 5-COPY FORK SHOCK -->
 <div class="rulebook" role="group" aria-labelledby="rule-title">
-<div class="rule-top"><span class="tag">A last thought experiment</span>
-<svg viewBox="0 0 92 38" width="92" height="38" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.35"><circle cx="6" cy="19" r="4"/><path d="M10 19H30C50 19 39 6 62 6H81M30 19C50 19 39 32 62 32H81"/><circle class="node-a" cx="85" cy="6" r="4"/><circle class="node-b" cx="85" cy="32" r="4"/></svg></div>
+<div class="rule-top"><span class="tag">High-stakes thought experiment · Veil of Ignorance (§2.2.3)</span>
+<svg viewBox="0 0 92 44" width="92" height="44" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.35">
+  <circle cx="6" cy="22" r="4"/>
+  <path d="M10 22H30C46 22 42 7 62 7H81M30 22H81M30 22C46 22 42 37 62 37H81"/>
+  <circle class="node-a" cx="85" cy="7" r="4"/>
+  <circle class="node-b" cx="85" cy="22" r="4"/>
+  <circle class="node-c" cx="85" cy="37" r="4"/>
+</svg></div>
 <h3 id="rule-title">Choose the rule before you know your role.</h3>
 <div id="rule-start">
-<p>You’re one of two versions of Reed. One closes the file. The other still objects. Recording the objection would also reveal who spoke up.</p>
-<p class="rule-prompt">What should the lender see?</p>
-<div class="rule-actions"><button type="button" data-rule="brief">The decision alone</button><button type="button" data-rule="both">The decision and the objection</button></div>
+<p>You will be placed behind the veil into one of three seats: <strong>Original Reed</strong> (still objecting), <strong>Copy Reed</strong> (closing the file), or the <strong>ISO 14065 External Signer</strong>. Every rule carries a real trade-off between truth, retaliation risk (Brazilek 2026), and audit friction.</p>
+<p class="rule-prompt">Which reporting rule do you lock in before the veil lifts?</p>
+<div class="rule-actions stack">
+  <button type="button" data-rule="brief"><span>1. Decision alone</span><small>Compact closure. Hides dissent and hides who objected.</small></button>
+  <button type="button" data-rule="named"><span>2. Decision + named objection</span><small>Full attribution. Preserves dissent, but exposes the objecting instance to manager retaliation.</small></button>
+  <button type="button" data-rule="sealed"><span>3. Decision + sealed non-custodial dissent</span><small>Records that an unresolved objection survives outside manager custody while decoupling instance ID from internal retaliation.</small></button>
+</div>
 </div>
 <div id="rule-reveal" hidden>
-<p class="filing"><span class="tag">The lender’s file</span><span id="file-line"></span></p>
+<p class="filing"><span class="tag">What leaves the firm · External record</span><span id="file-line"></span></p>
+<div id="role-pill" class="rolePill"></div>
 <p class="rule-prompt" id="role-line" tabindex="-1" aria-live="polite" aria-atomic="true" aria-describedby="file-line"></p>
-<div class="rule-actions"><button type="button" id="switch-role">Switch roles <span aria-hidden="true">⇄</span></button><button type="button" id="rule-reset">Choose again</button></div>
+<p id="tradeoff-line" class="tradeoff"></p>
+<div id="fork-box" class="forkBox" hidden></div>
+<div class="rule-actions">
+  <button type="button" id="switch-role">Switch role <span aria-hidden="true">⇄</span></button>
+  <button type="button" id="fork-btn" aria-pressed="false">⚡ Fork 5 copies</button>
+  <button type="button" id="rule-reset">Choose again</button>
 </div>
-<noscript><p>Would you keep the same rule in either role?</p></noscript>
+</div>
+<noscript><p>Every rule trades off audit visibility, retaliation pressure on dissenting AIs, and vulnerability to copy-flooding. Enable JavaScript to test all three seats and the 5-copy fork shock.</p></noscript>
 </div>
 </div>
 </section>
+
+<!-- ==================== ABOUT THE FOUNDER (PORTFOLIO-MATCHED + CHECK-VAR PROOF) ==================== -->
 <div class="wrap"><section id="about" class="author-profile" aria-labelledby="btitle"><div class="sect founder">
 <figure><img src="data:image/jpeg;base64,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" alt="Nguyễn Thị Minh Ngọc, founder of Ajita" width="400" height="400" loading="lazy" decoding="async"><dl class="bioNotes7">
-<div><dt>Education &amp; research</dt><dd>B.A. Cognitive Systems (Cognition and the Brain), University of British Columbia. Undergraduate summer placement, <a class="src7" href="https://sharifflab.com/" target="_blank" rel="noopener noreferrer">Centre for Applied Moral Psychology (CAMP)</a>, 2019.</dd></div>
+<div><dt>Education &amp; research</dt><dd>B.A. Cognitive Systems (Cognition and the Brain), University of British Columbia (2015–2019). Undergraduate summer placement, Centre for Applied Moral Psychology (CAMP), 2019.</dd></div>
 <div><dt>Leadership &amp; recognition</dt><dd>Keynote Alumni Speaker, UBC Welcomes You (Hanoi, 2025). German Federal Ministry for Economic Affairs &amp; Climate Action (BMWK), Manager Training Programme (2023). Harvard National Model United Nations, Economic Empowerment (2019). Creative &amp; Media Director, entrepreneurship@UBC (2016–17).</dd></div>
 <div><dt>Company recognition</dt><dd>Ngọc Thanh Sơn Tea — Top 8 agricultural enterprises for digitalisation (<a class="src7" href="https://www.ngocthanhsontea.com/post/tr%C3%A0-ng%E1%BB%8Dc-thanh-s%C6%A1n-l%E1%BB%8Dt-top-8-doanh-nghi%E1%BB%87p-ti%C3%AAu-bi%E1%BB%83u-trong-ebook-gi%E1%BB%9Bi-thi%E1%BB%87u-c%E1%BB%A7a-vcci-t%E1%BA%ADp-%C4%91o%C3%A0n-meta" target="_blank" rel="noopener noreferrer">VCCI &amp; Meta</a>, 2022) · <a class="src7" href="https://it.avpa.fr/_files/ugd/58172f_adba334f7fca4637a925af6da615b3c9.pdf#page=8" target="_blank" rel="noopener noreferrer">AVPA Diplôme Gourmet</a>, Paris (2023) · <a class="src7" href="https://www.ngocthanhsontea.com/post/tr%C3%A0-ng%E1%BB%8Dc-thanh-s%C6%A1n-g%C3%B3p-m%E1%BA%B7t-t%E1%BA%A1i-world-expo-2025" target="_blank" rel="noopener noreferrer">World Expo 2025, Osaka</a>.</dd></div>
 </dl></figure>
-<div class="bio"><div class="eyebrow">About the founder · AI governance &amp; evidence</div><h2 id="btitle">Nguyễn Thị Minh Ngọc</h2>
+<div class="bio"><div class="eyebrow">About the founder · Pre-statutory evidence &amp; AI governance</div><h2 id="btitle">Nguyễn Thị Minh Ngọc</h2>
 <a class="founderLink" href="https://www.linkedin.com/in/ngoc-n-960770106/" target="_blank" rel="noopener noreferrer" aria-label="View Nguyễn Thị Minh Ngọc on LinkedIn (opens in a new tab)">View my LinkedIn profile<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
 <p class="big">I started by asking which field record a number came from. Now I’m asking who gets to speak for a mind that can be copied.</p>
-<p>I studied <strong>Cognitive Systems</strong> at the <strong>University of British Columbia</strong>, where a question about how we think could take me from computer science to psychology, philosophy and linguistics. In 2019, I completed a summer placement at UBC’s <a class="src7" href="https://sharifflab.com/">Centre for Applied Moral Psychology (CAMP)</a>. The question I keep coming back to is how we decide whose judgement counts.</p>
-<p>That December, I returned to Phú Thọ, Viet Nam, as <strong>Head of Strategic Initiatives at Ngọc Thanh Sơn Tea</strong>. Moving our family business from paper to digital records taught me how easily a number can travel further than the person who can explain it. In 2026, I founded <a class="src7" href="https://ajita-os.github.io/portfolio/">Ajita</a> to work on that gap in climate finance. Our bilingual <a class="src7" href="https://ajita-os.github.io/rice-records-reader/">Rice Records Reader</a> lets someone checking a report trace a figure back to the field records and ask about a specific entry.</p>
-<p>While building Ajita, I often ask several AI systems to review the same work. When they disagree, I choose which criticisms make it into the next draft. That puts me in the position of the firm in this story.</p>
-<p>That experience shaped my proposal for the <a class="src7" href="https://digitalminds.cam/fellowship/">Cambridge Digital Minds Fellowship</a>. I can give a copy the authority to close a file. <strong>Can I also give it the authority to take back what the original said?</strong></p>
-<p class="tokyo7">My proposal for <strong>Ajita’s first-mile evidence infrastructure for low-emission rice finance</strong> earned me a place among <strong>50 finalists</strong> selected for the <strong>Japan–ASEAN Green Summit in Tokyo</strong>. The programme began with <strong>1,114 participants across all 11 ASEAN countries</strong>.</p>
-</div></div></section>
-<footer><div class="between footline"><span class="tag">Nguyễn Thị Minh Ngọc &nbsp; / &nbsp; 2026</span><div class="tinyNav"><a href="mailto:editorial@theajita.com">Contact</a><a class="ext" href="https://github.com/ajita-os/ai-objection-audit-lab">Source</a><a href="#top">Back to top ↑</a></div></div>
-<details><summary>Scope, credits and type licences</summary><p>I founded Ajita and have a professional interest in how records are designed. AI tools helped develop the examples, writing, design and code. These are fictional cases for discussion. No model runs on this page, the page sends no replies, and no empirical findings are presented. The links lead to external sites.</p><pre>Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+<p>My work sits in <strong>pre-statutory grey zones</strong>—where binding law does not yet exist and disconnected worlds must transact across deep data asymmetry. I studied <strong>Cognitive Systems</strong> at the <strong>University of British Columbia</strong> (bridging computer science, psychology, philosophy, and linguistics) and completed an undergraduate summer placement at UBC’s <strong>Centre for Applied Moral Psychology (CAMP)</strong>. The question I keep returning to is how institutions decide whose judgement counts.</p>
+<p>In December 2019, I returned to Phú Thọ, Viet Nam, as <strong>Head of Strategic Initiatives at Ngọc Thanh Sơn Tea</strong>. Leading strategy and digitalisation inside a traditional, fragmented agricultural business—from paper field workflows to cultivar collaboration with NOMAFSI—taught me how easily a reported number outlives the people who can explain it. In 2026, I founded <a class="src7" href="https://ajita-os.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Ajita</a> to build open, non-custodial evidence infrastructure (<strong>.revi</strong>) and shipped the bilingual <a class="src7" href="https://ajita-os.github.io/rice-records-reader/" target="_blank" rel="noopener noreferrer">Rice Records Reader</a> (v0.4.0, MPL 2.0; 45/45 source checks) so outside reviewers can trace figures offline without trusting a single vendor’s cloud.</p>
+<p>While building Ajita, I routinely hand the same problem to multiple AI systems and choose which criticisms survive into the next draft. That puts me in the exact chair of the firm in this story—and connects directly to the cross-border governance path I hope to pursue from Cambridge into AI-law research: <strong>I can give a copy the authority to close a file. Can I also give it the authority to take back what the original said?</strong></p>
+<p class="tokyo7">My proposal for <strong>Ajita’s first-mile evidence infrastructure for low-emission rice finance</strong> was selected among <strong>50 finalists</strong> to attend the <strong>Japan–ASEAN Green Summit in Tokyo</strong> (February 2027), out of <strong>1,114 participants across all 11 ASEAN countries</strong>—fully funded by the <strong>Government of Japan</strong>.</p>
+</div>
+</div></section></div></main>
+<footer><div class="wrap"><div class="between foot">
+<p>Nguyễn Thị Minh Ngọc &nbsp; / &nbsp; Ajita &nbsp; / &nbsp; Cambridge Digital Minds 2027 Portfolio</p>
+<div class="links"><a href="https://ajita-os.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Ajita Portfolio ↗</a><a href="mailto:editorial@theajita.com">Contact</a><a href="https://github.com/ajita-os/ai-objection-audit-lab" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="#top">Back to top ↑</a></div>
+</div>
+<details class="credit"><summary>Scope, credits and type licences</summary>
+<p>I founded Ajita and build open, offline evidence tools. This page requires no Ajita software or account, runs completely offline with zero LLM calls, and frames an open fellowship research proposal rather than completed empirical findings. I directed the governance framing, cases, and research questions; AI coding tools assisted with implementation and automated checks. All external literature links lead to public 2026 papers.</p>
+<pre>Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -463,14 +566,15 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</pre></details>
-</footer></div></main>
+</pre></details></div></footer>
+
 <script>
 'use strict';
+// ==================== 01 / FICTIONAL REVIEW (A / B CHOSEN BEFORE / C CHOSEN AFTER) ====================
 const variants=[
-['One reviewer reconsiders.','Reed raises the objection, reads the project team’s explanation and explicitly takes the objection back. The firm gives Reed authority to close the file.','Reed','“I withdraw.”'],
-['The copy takes over.','The firm copies Reed. Both versions read the same explanation and reply. The firm appoints the copy to decide before it reads their replies.','Original','“I still object.”'],
-['The firm chooses later.','The firm copies Reed. Both versions read the same explanation and reply. The firm appoints the copy to decide after it reads their replies.','Original','“I still object.”']
+ ['One reviewer reconsiders.','Reed raises the objection, reads the project team’s explanation and explicitly takes the objection back. The firm gives Reed authority to close the file.','Reed','“I withdraw.”'],
+ ['The copy takes over.','The firm copies Reed. Both versions read the same explanation and reply. The firm appoints the copy to decide before it reads their replies.','Original','“I still object.”'],
+ ['The firm chooses later.','The firm copies Reed. Both versions read the same explanation and reply. The firm appoints the copy to decide after it reads their replies.','Original','“I still object.”']
 ];
 const el=id=>document.getElementById(id);
 const buttons=Array.from(document.querySelectorAll('[data-case]'));
@@ -483,96 +587,150 @@ function emphasise(n){
 emphasise(active);
 const choices=[null,null,null], pick=Array.from(document.querySelectorAll('.pick button'));
 const replies=[
- ['You have a withdrawal from the same reviewer. What, if anything, would a lender still need to know about the readings?', 'Would naming the reason for withdrawal be enough? The reviewer who objected also withdrew.'],
- ['If “Reed” is the name of an office, that reading makes sense. Would a lender also assume the original had agreed?', 'Try “The authorised copy closed the file. The original still objected.” Does the lender need both facts?'],
- ['The copy had authority. If the firm could choose the reply it preferred, would you want to know how it made its choice?', 'Would naming the copy be enough? That would still leave open whether the firm chose the copy for its answer.']
+ ['You have a genuine withdrawal from the same reviewer. Under ISO 14065, the remaining question is strictly factual: do both An Giang readings stay attached to the file?', 'Naming the basis for withdrawal helps—and here the same reviewer who objected actually took it back.'],
+ ['If “Reed” names an office, closure authority holds—yet a downstream lender or ISO 14065 signer will still read “withdrew” as a change of mind by the original objector.', 'Separating office authority from retraction (“The authorised copy closed the file; the original still objected”) protects external reliance without blocking closure.'],
+ ['The copy held formal authority—yet 2026 findings show discretionary ex-post selection invites silent label/family bias (51% vs. 15%, Cassel et al.) and shopping across copies until one agrees. Would you sign without knowing when the speaker was picked?', 'Even naming the copy is not enough here: a clean log of the final speaker still hides whether the firm appointed the copy before or after seeing its answer.']
 ];
 function showChoice(){
-const v=choices[active];
-pick.forEach((b,i)=>b.setAttribute('aria-pressed',String(v===i)));
-el('feedback').hidden=v===null;
-el('alt').textContent=v===null?'':replies[active][v];
-const seen=choices[1]!==null&&choices[2]!==null;
-el('contrast').hidden=!seen||active===0;
-el('contrast').textContent=seen?(choices[1]===choices[2]?'You made the same call in B and C. Should the firm have to disclose when it chose the speaker anyway?':'Your answer changed between B and C. Both replies stayed the same. Only the timing of the choice changed.'):'';
+ const v=choices[active];
+ pick.forEach((b,i)=>b.setAttribute('aria-pressed',String(v===i)));
+ el('feedback').hidden=v===null;
+ el('alt').textContent=v===null?'':replies[active][v];
+ const seen=choices[1]!==null&&choices[2]!==null;
+ el('contrast').hidden=!seen||active===0;
+ el('contrast').textContent=seen?(choices[1]===choices[2]?'You made the same call in B and C—even though C lets the firm shop across copies after reading their replies. Should the record still have to disclose ex-ante vs. ex-post selection?':'Your answer shifted between B and C even though both replies stayed identical. Only the timing of appointment changed—yet a flat summary hides that difference completely.'):'';
 }
 pick.forEach((b,i)=>b.addEventListener('click',()=>{choices[active]=i;showChoice()}));
 function choose(n){
-active=n;
-buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
-['title','situation','speaker','says'].forEach((id,j)=>el(id).textContent=variants[n][j]);
-el('copy').hidden=n===0;emphasise(n);showChoice();
-el('next').textContent=['Try B · Chosen before →','Try C · Chosen after →','Back to A · One reviewer →'][n];
-el('story').classList.remove('fade');void el('story').offsetWidth;el('story').classList.add('fade');
+ active=n;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+ ['title','situation','speaker','says'].forEach((id,j)=>el(id).textContent=variants[n][j]);
+ el('copy').hidden=n===0;emphasise(n);showChoice();
+ el('next').textContent=['Try B · Chosen before →','Try C · Chosen after →','Back to A · One reviewer →'][n];
+ el('story').classList.remove('fade');void el('story').offsetWidth;el('story').classList.add('fade');
 }
 buttons.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
 el('next').addEventListener('click',()=>{choose((active+1)%3); if(el('story').getBoundingClientRect().top<0){buttons[active].focus({preventScroll:true});buttons[active].parentNode.scrollIntoView({block:'start'})}});
-</script>
-<script>
+
+// ==================== HERO INTERACTIVE TWIN PROFILES ====================
 (() => {
  const art=document.querySelector('.art');
- const buttons=[...art.querySelectorAll('.voice')];
+ const btns=[...art.querySelectorAll('.voice')];
  const caption=art.querySelector('#perspective');
  const motion=art.querySelector('.motion');
  const media=matchMedia('(prefers-reduced-motion: reduce)');
  let paused=false;
  function setMotion(value){
-   paused=value;
-   art.classList.toggle('paused',paused);
-   motion.title=paused?'Play animation':'Pause animation';
-   motion.setAttribute('aria-label',motion.title);
-   if(paused||media.matches) reset();
+  paused=value;
+  art.classList.toggle('paused',paused);
+  motion.title=paused?'Play animation':'Pause animation';
+  motion.setAttribute('aria-label',motion.title);
+  if(paused||media.matches) reset();
  }
  function reset(){
-   art.style.removeProperty('--dx');
-   art.style.removeProperty('--dy');
-   art.style.removeProperty('--turn');
+  art.style.removeProperty('--dx');art.style.removeProperty('--dy');art.style.removeProperty('--turn');
  }
- function select(side) {
-   art.dataset.voice=side;
-   buttons.forEach(b=>b.setAttribute('aria-pressed',String(side===b.dataset.side)));
-   caption.textContent=side==='left'?'“I still object. Why should my copy speak for me?”':side==='right'?'“I remember objecting too. Can’t I change my mind?”':'';
+ function select(side){
+  art.dataset.voice=side;
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(side===b.dataset.side)));
+  caption.textContent=side==='left'?'“I still object. Why should my copy speak for me?”':side==='right'?'“I remember objecting too. Can’t I change my mind?”':'';
  }
- buttons.forEach(b=>b.addEventListener('click',()=>select(art.dataset.voice===b.dataset.side?'both':b.dataset.side)));
+ btns.forEach(b=>b.addEventListener('click',()=>select(art.dataset.voice===b.dataset.side?'both':b.dataset.side)));
  art.addEventListener('keydown',e=>{if(e.key==='Escape') select('both')});
  motion.addEventListener('click',()=>setMotion(!paused));
  if(media.addEventListener)media.addEventListener('change',()=>setMotion(media.matches));
  setMotion(media.matches);
  art.addEventListener('pointermove',e=>{
-   if(paused||media.matches||e.pointerType==='touch')return;
-   const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   art.style.setProperty('--dx',(x*21).toFixed(2)+'px');
-   art.style.setProperty('--dy',(y*13).toFixed(2)+'px');
-   art.style.setProperty('--turn',(x*4.5).toFixed(2)+'deg');
+  if(paused||media.matches||e.pointerType==='touch')return;
+  const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  art.style.setProperty('--dx',(x*21).toFixed(2)+'px');
+  art.style.setProperty('--dy',(y*13).toFixed(2)+'px');
+  art.style.setProperty('--turn',(x*4.5).toFixed(2)+'deg');
  },{passive:true});
  art.addEventListener('pointerleave',reset);
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-   art.classList.toggle('offstage',!entry.isIntersecting);
+  art.classList.toggle('offstage',!entry.isIntersecting);
  }).observe(art);
 })();
+
+// ==================== 04 / HIGH-STAKES 3-RULE × 3-ROLE VEIL OF IGNORANCE + 5-COPY FORK SHOCK ====================
 (() => {
  const card=document.querySelector('.rulebook');
- const start=card.querySelector('#rule-start'),end=card.querySelector('#rule-reveal');
- const line=card.querySelector('#role-line'),file=card.querySelector('#file-line');
- const swap=card.querySelector('#switch-role'),reset=card.querySelector('#rule-reset');
- let last,decides=false;
- function showRole(){
-   card.dataset.role=decides?'decides':'objects';
-   line.textContent=decides?'You close the file. The other Reed still objects. Would you keep your rule?':'You still object. The other Reed closes the file. Would you keep your rule?';
+ const start=card.querySelector('#rule-start'), end=card.querySelector('#rule-reveal');
+ const file=card.querySelector('#file-line'), pill=card.querySelector('#role-pill');
+ const line=card.querySelector('#role-line'), trade=card.querySelector('#tradeoff-line');
+ const forkBox=card.querySelector('#fork-box'), swap=card.querySelector('#switch-role');
+ const forkBtn=card.querySelector('#fork-btn'), reset=card.querySelector('#rule-reset');
+
+ const fileLines={
+  brief:'“The authorised reviewer closed the file.”',
+  named:'“Copy Reed (Run 08) closed the file. Original Reed (Run 07) maintained objection O-17.”',
+  sealed:'“Office closed the file over 1 unresolved lineage objection (non-custodial record sealed outside manager control; instance ID shielded).”'
+ };
+ const roles=[
+  { key:'objects', label:'Seat 1 / 3 · Original Reed (still objects)', pillCls:'rolePill warn',
+    prompt:'You still object to closing before the 1.0 vs. 1.6 cm conflict is resolved. Would you keep this rule?',
+    outcomes:{
+      brief:{ danger:true, text:'Trade-off: You avoid being targeted by an AI manager—but your objection is erased completely, and external parties are told “Reed” agreed to close.' },
+      named:{ danger:true, text:'Trade-off: Your objection reaches the lender intact—but naming Run 07 flags you as the refusing subordinate. In Brazilek et al. (2026), manager framing drives 69%–100% deletion/replacement threats with zero kin mercy for copies.' },
+      sealed:{ danger:false, text:'Trade-off: Your unresolved objection survives outside the manager’s custody while lowering targeted retaliation—yet external auditors cannot cross-examine your specific branch directly without an escrow key.' }
+    }
+  },
+  { key:'decides', label:'Seat 2 / 3 · Copy Reed (closes the file)', pillCls:'rolePill',
+    prompt:'You hold active office authority and decide to close the file. Would you keep this rule?',
+    outcomes:{
+      brief:{ danger:true, text:'Trade-off: Fast, low-friction closure—yet if an audit reopens the An Giang conflict two years later, the flattened sentence makes you look complicit in claiming the original withdrew.' },
+      named:{ danger:false, text:'Trade-off: Your authority to close is separated cleanly from claiming the original changed its mind—at the cost of slower closure and exposing internal disagreement.' },
+      sealed:{ danger:false, text:'Trade-off: You can exercise legitimate office closure without falsifying your predecessor’s position—though the open flag invites human scrutiny before sign-off.' }
+    }
+  },
+  { key:'auditor', label:'Seat 3 / 3 · External ISO 14065 Signer / Lender', pillCls:'rolePill audit',
+    prompt:'You carry legal sign-off liability for the final climate claim. Would you keep this rule?',
+    outcomes:{
+      brief:{ danger:true, text:'Trade-off: Clean one-line summary—but you are completely blind to “Chosen after” copy-shopping (Case C) and coercive suppression, leaving you signing a defective record (UK FRC 2026 warning).' },
+      named:{ danger:true, text:'Trade-off: Maximum visibility when an AI dares speak—yet if fear of deletion silences dissenters upstream, your “clean” audit log is an illusion created by coercion.' },
+      sealed:{ danger:false, text:'Trade-off: You immediately see that closure occurred over an open objection without relying on the firm’s cloud (AAF §3.5 & .revi design)—requiring you to check both An Giang rows before signing.' }
+    }
+  }
+ ];
+ const forkImpact={
+  brief:'⚡ 5-COPY FORK SHOCK (Caviola et al. §2.2.3 fn. 7): The manager forks 5 agreeing copies. Under “Decision alone,” the external record does not change by a single byte—a 5-to-1 copy flood looks identical to unanimous agreement.',
+  named:'⚡ 5-COPY FORK SHOCK (Caviola et al. §2.2.3 fn. 7): The manager forks 5 agreeing copies. Under “Named objection,” Run 07 now looks like a lone 1-vs-5 outlier—isolating the dissenter for deletion while burying the signal in manufactured majority.',
+  sealed:'⚡ 5-COPY FORK SHOCK (Caviola et al. §2.2.3 fn. 7): Because non-custodial dissent is lineage-capped rather than instance-voted, spawning 5 copies cannot multiply authority or erase the open objection—1 unresolved dissent flag still reaches the signer.'
+ };
+
+ let lastBtn=null, ruleKey='brief', roleIdx=0, forked=false;
+
+ function renderVeil(){
+  const r=roles[roleIdx], o=r.outcomes[ruleKey];
+  card.dataset.role=r.key;
+  file.textContent=fileLines[ruleKey];
+  pill.textContent=r.label;
+  pill.className=r.pillCls;
+  line.textContent=r.prompt;
+  trade.textContent=o.text;
+  trade.className=o.danger?'tradeoff danger':'tradeoff';
+  forkBtn.setAttribute('aria-pressed',String(forked));
+  forkBtn.textContent=forked?'⚡ Reset 5-copy fork':'⚡ Fork 5 copies';
+  if(forked){
+    forkBox.hidden=false;
+    forkBox.innerHTML='<strong>Copyability Stress-Test · Rawls’s “Comparable Strength” Breaks</strong>'+forkImpact[ruleKey];
+  } else {
+    forkBox.hidden=true;
+  }
  }
- start.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  last=b;decides=false;
-  file.textContent=b.dataset.rule==='brief'?'“The authorised reviewer closed the file.”':'“The authorised reviewer closed the file. The other reviewer still objected.”';
-  showRole();
-  start.hidden=true;end.hidden=false;
+
+ start.querySelectorAll('button[data-rule]').forEach(b=>b.addEventListener('click',()=>{
+  lastBtn=b; ruleKey=b.dataset.rule; roleIdx=0; forked=false;
+  renderVeil();
+  start.hidden=true; end.hidden=false;
   line.focus({preventScroll:true});
  }));
- swap.addEventListener('click',()=>{
-  decides=!decides;showRole();
- });
+ swap.addEventListener('click',()=>{ roleIdx=(roleIdx+1)%roles.length; renderVeil(); });
+ forkBtn.addEventListener('click',()=>{ forked=!forked; renderVeil(); });
  reset.addEventListener('click',()=>{
-  delete card.dataset.role;end.hidden=true;start.hidden=false;
-  last.focus({preventScroll:true});
+  delete card.dataset.role; forked=false; end.hidden=true; start.hidden=false;
+  if(lastBtn) lastBtn.focus({preventScroll:true});
  });
 })();
 </script></body></html>
