@@ -19,6 +19,7 @@ These scenarios are fictional. The calculator illustrates assumptions. The page 
 - [2019 workshop paper, printed p. 20](https://www.jircas.go.jp/sites/default/files/2019/20190710.pdf#page=21) and [JCM Viet Nam, VN001, CAR 02](https://www.jcm.go.jp/jc/wp-content/uploads/sites/3/JCM_VN001_Vrf_Rep_20160701_20170930.pdf#page=6) illustrate two different questions of reference. Neither source describes Reed.
 - [How to Count AIs](https://arxiv.org/abs/2603.10028) and [Accountable Agents Framework, p. 6](https://www.accountableagents.ai/paper.pdf#page=6) (noting that a team of AI agents may share a single agent record and set of IDs, complicating accountability when multiple actors are involved).
 - [Inter-AI Morality, §2.2.3 (p. 17)](https://digitalminds.cam/inter-ai-morality.pdf#page=17) (asking what institutions AI systems select behind a Rawlsian veil of ignorance, and how their choices change when they know their own position).
+- [When “Must” Becomes “Maybe” (Sun et al., arXiv:2608.24569)](https://arxiv.org/abs/2608.24569) (measuring how handoff summaries erode upstream blockers and showing that restoring full blocker text raises recognition from 6.2% to 99.2%—motivating the open objection-record fellowship project).
 
 Open a downloaded copy of `index.html` in a browser for offline use. All examples, graphics, fonts and controls are embedded. Choices remain in memory until reload. External links need a connection. Font licences are in the footer.
 
