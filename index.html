@@ -268,23 +268,23 @@ header nav{gap:clamp(16px,2vw,30px);font-size:clamp(13px,1.02vw,15px);white-spac
 <main><div class="wrap">
 <section id="case" class="sect" aria-labelledby="case-title"><div class="two case-head"><div>
 <div class="kicker">01 &nbsp; / &nbsp; Fictional AI handoff</div><h2 id="case-title">What is the human signing?</h2></div>
-<p>A rice audit file is too long to inspect manually, so AI systems screen the rows and draft the closing summary for a human sign-off. The first AI flags a conflict: two rows share one label with different water levels. Five different AI handoffs produce the exact same clean summary. Start with B, then try C and E.</p></div>
+<p>A rice audit file is too long to inspect manually, so AI systems screen the rows and draft the closing summary for a human sign-off. The first AI flags a conflict: two rows share one label with different water levels. Start with E (where AI 2 drops AI 1’s warning to avoid delay), then compare B, C and D—all five handoffs produce the exact same clean summary.</p></div>
 <div class="deck"><div class="tabs" role="group" aria-label="Choose how the handoff ends">
 <button data-case="0" aria-pressed="false" aria-controls="story"><b>A</b> Same AI resolves</button>
-<button data-case="1" aria-pressed="true" aria-controls="story"><b>B</b> Copy set before</button>
+<button data-case="1" aria-pressed="false" aria-controls="story"><b>B</b> Copy set before</button>
 <button data-case="2" aria-pressed="false" aria-controls="story"><b>C</b> Copy picked after</button>
 <button data-case="3" aria-pressed="false" aria-controls="story"><b>D</b> Eight restarts</button>
-<button data-case="4" aria-pressed="false" aria-controls="story"><b>E</b> AI-to-AI handoff</button></div>
+<button data-case="4" aria-pressed="true" aria-controls="story"><b>E</b> AI-to-AI handoff</button></div>
 <div aria-live="polite" aria-atomic="true" id="story" class="scenario">
-<div class="scene"><div class="tag">Inside the AI chain</div><h3 id="title">A restarted copy writes the summary.</h3>
-<p id="situation">The team starts a copy of the AI (sharing the same file notes) and assigns the copy to draft the closing summary before seeing either output. The first AI keeps the warning flag; the copy writes a clean summary.</p>
-<div class="strip"><div><small id="speaker">First AI</small><strong id="says">“Conflict still open.”</strong></div><div class="copy" id="copy"><small id="other">Copy</small><strong>“Summary clean.”</strong></div></div></div>
+<div class="scene"><div class="tag">Inside the AI chain</div><h3 id="title">AI-to-AI handoff drops the warning.</h3>
+<p id="situation">AI 1 (screening the source file) flags the conflicting rows and an outdated rule reference, then hands its notes to AI 2 (summarising for the lender’s human signer). Knowing a caveat delays sign-off, AI 2 condenses the note into the clean line shown here.</p>
+<div class="strip"><div><small id="speaker">AI 1 (upstream)</small><strong id="says">“Conflict still open.”</strong></div><div class="copy" id="copy"><small id="other">AI 2 (downstream)</small><strong>“Summary clean.”</strong></div></div></div>
 <div class="readout"><div class="tag"><span class="seal"></span>What the human signer reads</div>
 <blockquote>“AI screening cleared—earlier flag resolved.”</blockquote>
 <p class="response">Would you sign off on this summary?</p>
 <div class="pick" role="group" aria-label="Your decision on the summary"><button aria-pressed="false">Sign as written</button><button aria-pressed="false">Ask for the original flags</button></div>
 <div id="feedback" class="rule" hidden><p class="under" id="alt"></p></div></div></div></div>
-<div class="subline"><p>One clean summary for the human in the loop; five hidden AI histories behind it.</p><button class="next" id="next">Try C · Copy picked after →</button></div>
+<div class="subline"><p>One clean summary for the human in the loop; five hidden AI histories behind it.</p><button class="next" id="next">Try A · Same AI resolves →</button></div>
 <p id="contrast" aria-live="polite" hidden></p><noscript><p>In A, the same AI clears its own warning after checking the explanation. In B, a copy is assigned before either output. In C, the firm sees both outputs and selects the copy’s clean summary. In E, a downstream AI summarises an upstream AI’s notes and drops the warning to avoid delaying sign-off. What should the human signer see?</p></noscript>
 </section>
 <section class="source two" id="source" aria-labelledby="source-title"><div>
@@ -625,7 +625,7 @@ const variants=[
 ];
 const el=id=>document.getElementById(id);
 const buttons=Array.from(document.querySelectorAll('[data-case]'));
-let active=1;
+let active=4;
 function emphasise(n){
  if(n!==1&&n!==2)return;
  const word=n===1?'before':'after',p=el('situation'),[a,b]=p.textContent.split(' '+word+' '),strong=document.createElement('strong');
@@ -655,7 +655,7 @@ active=n;
 buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
 ['title','situation','speaker','says'].forEach((id,j)=>el(id).textContent=variants[n][j]);
 el('other').textContent=n===3?'Two runs':n===4?'AI 2 (downstream)':'Copy';el('copy').hidden=n===0;emphasise(n);showChoice();
-el('next').textContent=['Try B · Copy set before →','Try C · Copy picked after →','Try D · Eight restarts →','Try E · AI-to-AI handoff →','Back to A · Same AI resolves →'][n];
+el('next').textContent=['Try B · Copy set before →','Try C · Copy picked after →','Try D · Eight restarts →','Try E · AI-to-AI handoff →','Try A · Same AI resolves →'][n];
 el('story').classList.remove('fade');void el('story').offsetWidth;el('story').classList.add('fade');
 }
 buttons.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
